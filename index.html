@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 1st Anniversary</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Romantic Editorial & Vintage Scrapbook Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="selection:bg-[#d98b96]/40">
+
+  <!-- Ambient Floating Warm Golden Dust (Behind the Book) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- Unlock Celebration Petals & Golden Sparkles Overlay -->
+  <canvas id="unlock-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       WELCOME SCREEN: LEFT CLOSED HARDCOVER BOOK + RIGHT NUMPAD
+       ========================================================= -->
+  <section id="welcome-screen" aria-label="Buka Buku Anniversary">
+    <div class="welcome-layout">
+      <!-- LEFT (Desktop) / TOP (Mobile): Closed Maroon Hardcover Book & Gold Heart Padlock -->
+      <div id="closed-book-stage" class="closed-book-stage">
+        <!-- Cream pages block beneath the front cover -->
+        <div class="closed-book-pages"></div>
+
+        <!-- 3D Hardcover Front Flap -->
+        <div id="closed-book-cover" class="closed-book-cover">
+          <div class="cover-front">
+            <div class="cover-spine-groove"></div>
+
+            <!-- Vintage Gold-Foil Embossed Double Border & Corner Ornaments -->
+            <div class="absolute inset-3 md:inset-4 left-5 md:left-7 border border-[#d8b068]/55 rounded-md pointer-events-none">
+              <div class="absolute inset-1 md:inset-1.5 border border-[#d8b068]/30 rounded-sm"></div>
+              <svg class="absolute -top-1 -left-1 w-5 h-5 md:w-6 md:h-6 text-[#d8b068]/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+              <svg class="absolute -top-1 -right-1 w-5 h-5 md:w-6 md:h-6 text-[#d8b068]/85 scale-x-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+              <svg class="absolute -bottom-1 -left-1 w-5 h-5 md:w-6 md:h-6 text-[#d8b068]/85 scale-y-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+              <svg class="absolute -bottom-1 -right-1 w-5 h-5 md:w-6 md:h-6 text-[#d8b068]/85 scale-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+            </div>
+
+            <!-- Center Embossed Crest & Title -->
+            <div class="text-center z-10 px-2 md:px-4">
+              <div class="flex items-center justify-center gap-1.5 text-[#d8b068]/80 text-[10px] md:text-xs mb-1.5 md:mb-3">
+                <span class="w-4 md:w-6 h-[1px] bg-[#d8b068]/55"></span>
+                <span>❦</span>
+                <span class="w-4 md:w-6 h-[1px] bg-[#d8b068]/55"></span>
+              </div>
+
+              <h1 class="font-script text-4xl md:text-6xl gold-foil-text leading-tight">Pages of Us</h1>
+              <p class="mt-1 md:mt-2 font-editorial text-[9px] md:text-xs tracking-[0.26em] uppercase text-[#e6c88e]/85">
+                1st Anniversary
+              </p>
+
+              <div class="mt-3 md:mt-6 flex flex-col items-center">
+                <div class="w-8 md:w-10 h-[1px] bg-[#d8b068]/45 mb-1.5 md:mb-2.5"></div>
+                <span id="cover-couple-names" class="font-letter italic text-[10px] md:text-xs text-[#f2dec0]/75"></span>
+                <span id="cover-date-stamp" class="mt-0.5 md:mt-1 text-[9px] md:text-[10px] tracking-[0.24em] text-[#d8b068]/70 font-editorial"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inside endpaper visible during 3D swing -->
+          <div class="cover-inside"></div>
+        </div>
+
+        <!-- Leather Clasp Strap & Vintage Gold Heart Padlock -->
+        <div id="book-clasp" class="book-clasp">
+          <div class="clasp-leather"></div>
+          <div id="padlock-wrap" class="padlock-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 76" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="goldHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f8e3ae"/>
+                  <stop offset="45%" stop-color="#d8b068"/>
+                  <stop offset="100%" stop-color="#8f6323"/>
+                </linearGradient>
+                <linearGradient id="shackleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f3d999"/>
+                  <stop offset="50%" stop-color="#c69647"/>
+                  <stop offset="100%" stop-color="#f5dfaa"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Separate Animated Padlock Shackle -->
+              <g id="padlock-shackle">
+                <path d="M21 31 V19 C21 11 26 7 32 7 C38 7 43 11 43 19 V31"
+                  fill="none" stroke="url(#shackleGrad)" stroke-width="5.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Vintage Heart Padlock Body -->
+              <path d="M32 70 C14 57 5 45 5 33 C5 23 13 17 22 17 C27 17 30 20 32 24 C34 20 37 17 42 17 C51 17 59 23 59 33 C59 45 50 57 32 70 Z"
+                fill="url(#goldHeartGrad)" stroke="#7a5119" stroke-width="1.6"/>
+
+              <!-- Inner Embossed Rim -->
+              <path d="M32 64 C18 53 10 43 10 33.5 C10 26 16 21.5 22.5 21.5 C26.8 21.5 29.8 24.2 32 27.5 C34.2 24.2 37.2 21.5 41.5 21.5 C48 21.5 54 26 54 33.5 C54 43 46 53 32 64 Z"
+                fill="none" stroke="#fff3d1" stroke-width="0.9" opacity="0.55"/>
+
+              <!-- Keyhole -->
+              <circle cx="32" cy="39" r="3.6" fill="#421016"/>
+              <path d="M30.4 41 L29.2 50 H34.8 L33.6 41 Z" fill="#421016"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT (Desktop) / BOTTOM (Mobile): Velvet Gold-Foil PIN Numpad -->
+      <div id="numpad-panel" class="numpad-panel" aria-label="Masukkan Sandi 4 Digit">
+        <p class="font-editorial italic text-xs md:text-sm tracking-[0.14em] text-[#f0cf8c]/90">
+          Enter Secret Code
+        </p>
+
+        <!-- 4 Heart PIN Indicators -->
+        <div id="pin-indicators" class="pin-indicators" aria-live="polite">
+          <svg class="pin-heart" data-pin-idx="0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="pin-heart" data-pin-idx="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="pin-heart" data-pin-idx="2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="pin-heart" data-pin-idx="3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <!-- 3x4 Circular Gold-Rimmed Numpad -->
+        <div class="numpad-grid">
+          <button type="button" class="numpad-key" data-key="1">1</button>
+          <button type="button" class="numpad-key" data-key="2">2</button>
+          <button type="button" class="numpad-key" data-key="3">3</button>
+          <button type="button" class="numpad-key" data-key="4">4</button>
+          <button type="button" class="numpad-key" data-key="5">5</button>
+          <button type="button" class="numpad-key" data-key="6">6</button>
+          <button type="button" class="numpad-key" data-key="7">7</button>
+          <button type="button" class="numpad-key" data-key="8">8</button>
+          <button type="button" class="numpad-key" data-key="9">9</button>
+          <button type="button" class="numpad-key key-util" data-key="clear" aria-label="Hapus semua" title="Reset">C</button>
+          <button type="button" class="numpad-key" data-key="0">0</button>
+          <button type="button" class="numpad-key key-util" data-key="backspace" aria-label="Hapus satu digit" title="Hapus">⌫</button>
+        </div>
+
+        <p id="password-error" class="mt-2.5 text-[11px] text-[#fca5a5] font-medium h-4 transition-opacity opacity-0 text-center">
+          Kata sandi salah, coba lagi ya...
+        </p>
+
+        <p id="password-hint-text" class="mt-0.5 text-[10.5px] text-[#f8f4ec]/55 font-letter italic text-center"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BACK COVER SCREEN: CLOSED HARDCOVER BACK + REOPEN BUTTONS
+       ========================================================= -->
+  <section id="back-cover-screen" aria-label="Sampul Belakang Buku">
+    <div id="back-book-stage" class="back-book-stage">
+      <!-- Cream pages block beneath the back cover -->
+      <div class="back-book-pages"></div>
+
+      <!-- 3D Back Hardcover Flap -->
+      <div id="back-book-cover" class="back-book-cover">
+        <div class="back-cover-front">
+          <div class="back-spine-groove"></div>
+
+          <!-- Vintage Gold-Foil Embossed Border & Corner Ornaments -->
+          <div class="absolute inset-4 right-7 border border-[#d8b068]/55 rounded-md pointer-events-none">
+            <div class="absolute inset-1.5 border border-[#d8b068]/30 rounded-sm"></div>
+            <svg class="absolute -top-1 -left-1 w-6 h-6 text-[#d8b068]/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+            <svg class="absolute -top-1 -right-1 w-6 h-6 text-[#d8b068]/85 scale-x-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+            <svg class="absolute -bottom-1 -left-1 w-6 h-6 text-[#d8b068]/85 scale-y-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+            <svg class="absolute -bottom-1 -right-1 w-6 h-6 text-[#d8b068]/85 scale-[-1]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12 C2 5 5 2 12 2 M2 7 C5 7 7 5 7 2"/></svg>
+          </div>
+
+          <!-- Center Embossed Closing Message -->
+          <div class="text-center z-10 px-4">
+            <span id="back-cover-volume" class="text-[10px] font-editorial tracking-[0.3em] uppercase text-[#d8b068]/75"></span>
+
+            <h2 id="back-cover-title" class="font-script text-4xl sm:text-5xl gold-foil-text leading-tight mt-3"></h2>
+
+            <div class="flex items-center justify-center gap-2 text-[#d8b068]/75 text-xs my-4">
+              <span class="w-6 h-[1px] bg-[#d8b068]/45"></span>
+              <span>♡</span>
+              <span class="w-6 h-[1px] bg-[#d8b068]/45"></span>
+            </div>
+
+            <p id="back-cover-subtitle" class="font-letter italic text-xs leading-relaxed text-[#f2dec0]/80 max-w-[210px] mx-auto"></p>
+
+            <p id="back-cover-date" class="mt-6 text-[10px] tracking-[0.25em] text-[#d8b068]/65 font-editorial"></p>
+          </div>
+        </div>
+
+        <!-- Inside cream endpaper visible while swinging -->
+        <div class="back-cover-inside"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Reopen Controls (No Password Needed) -->
+    <div id="back-cover-actions" class="mt-7 flex items-center justify-center gap-3 opacity-0 transition-opacity duration-500">
+      <button id="btn-reopen-book" type="button"
+        class="px-4 py-2 rounded-full bg-gradient-to-b from-[#e8c682] to-[#c49546] hover:from-[#f0d294] hover:to-[#cfa152] text-[#31080d] text-xs font-bold tracking-wide shadow-lg transition active:scale-95">
+        Buka Lagi
+      </button>
+      <button id="btn-read-again" type="button"
+        class="px-4 py-2 rounded-full bg-[#f8f4ec]/12 hover:bg-[#f8f4ec]/22 border border-[#d8b068]/40 text-[#f8f4ec] text-xs font-medium tracking-wide transition active:scale-95">
+        Baca dari Awal
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       OPEN SCRAPBOOK APPLICATION (ZERO TOP HEADER / TOOLBAR)
+       ========================================================= -->
+  <div id="scrapbook-app">
+    <main class="flex-1 w-full flex flex-col items-center justify-center px-2 sm:px-4 pt-4 pb-1 relative">
+      <div class="book-wrapper w-full flex items-center justify-center relative">
+
+        <!-- Minimal Desktop Prev Arrow -->
+        <button id="btn-prev-side" aria-label="Halaman Sebelumnya"
+          class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-[#f8f4ec]/10 hover:bg-[#f8f4ec]/22 border border-[#f8f4ec]/20 text-[#f8f4ec] mr-4 transition active:scale-90 disabled:opacity-20 disabled:pointer-events-none shadow-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <!-- Physical Book Container -->
+        <div id="book-spread" class="book-spread">
+          <!-- Left Slot (Desktop: Odd Pages 1,3..19 | Mobile: Active Page 1..20) -->
+          <div id="slot-left" class="page-slot page-left"></div>
+          <!-- Right Slot (Desktop Only: Even Pages 2,4..20) -->
+          <div id="slot-right" class="page-slot page-right hidden md:block"></div>
+
+          <!-- Cast Shadow on Stationary Page Underneath During Curl -->
+          <div id="under-shadow"></div>
+
+          <!-- 3D Flipping Sheet Overlay for Realistic Page Curl -->
+          <div id="flip-sheet">
+            <div id="flip-front" class="flip-face flip-front"></div>
+            <div id="flip-back" class="flip-face flip-back"></div>
+            <div class="flip-sheen"></div>
+          </div>
+
+          <!-- Interactive Dog-Ear Corner Curl Triggers -->
+          <div id="corner-prev" class="corner-curl corner-curl-left" title="Halaman sebelumnya"></div>
+          <div id="corner-next" class="corner-curl corner-curl-right" title="Halaman berikutnya"></div>
+        </div>
+
+        <!-- Minimal Desktop Next Arrow -->
+        <button id="btn-next-side" aria-label="Halaman Berikutnya"
+          class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full bg-[#f8f4ec]/10 hover:bg-[#f8f4ec]/22 border border-[#f8f4ec]/20 text-[#f8f4ec] ml-4 transition active:scale-90 disabled:opacity-20 disabled:pointer-events-none shadow-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+      </div>
+    </main>
+
+    <!-- Minimal Unobtrusive Bottom Pagination -->
+    <footer class="w-full max-w-md mx-auto px-5 pt-2 pb-4 flex flex-col items-center gap-2 z-30">
+      <div class="w-full flex items-center justify-between gap-2">
+        <button id="btn-prev" class="px-3.5 py-1.5 rounded-full bg-[#f8f4ec]/12 hover:bg-[#f8f4ec]/22 border border-[#f8f4ec]/20 text-[#f8f4ec] text-xs font-medium flex items-center gap-1 transition active:scale-95 disabled:opacity-25 disabled:pointer-events-none">
+          <span>←</span>
+          <span>Prev</span>
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-1" title="Klik angka untuk lompat ke halaman 1–20">
+            <input
+              id="page-jump-input"
+              type="text"
+              inputmode="numeric"
+              aria-label="Nomor halaman saat ini"
+              value="1 – 2"
+              class="w-[34px] md:w-[74px] bg-transparent hover:bg-[#f8f4ec]/10 focus:bg-[#240509]/80 border-b border-dashed border-[#f8f4ec]/35 focus:border-solid focus:border-[#d8b068] rounded-sm px-1 py-0.5 text-center text-xs font-editorial text-[#f8f4ec]/95 tracking-[0.12em] focus:outline-none transition cursor-pointer focus:cursor-text"
+            />
+            <span class="text-xs font-editorial text-[#f8f4ec]/65 tracking-[0.15em] select-none">/ 20</span>
+          </div>
+
+          <!-- Discreet Global Music Toggle Button (Synced with Slide 17 Vinyl) -->
+          <button id="btn-music-toggle" type="button" aria-label="Putar atau matikan musik" title="Putar musik"
+            class="w-7 h-7 rounded-full bg-[#f8f4ec]/12 hover:bg-[#f8f4ec]/24 border border-[#f8f4ec]/22 text-[#f8f4ec] flex items-center justify-center transition active:scale-90">
+            <svg id="icon-music-off" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="icon-music-on" class="w-3.5 h-3.5 hidden text-[#f0cf8c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button id="btn-next" class="px-3.5 py-1.5 rounded-full bg-[#f8f4ec]/90 hover:bg-[#f8f4ec] text-[#380b10] text-xs font-semibold flex items-center gap-1 transition active:scale-95 disabled:opacity-25 disabled:pointer-events-none shadow">
+          <span>Next</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="w-full h-1 bg-white/12 rounded-full overflow-hidden">
+        <div id="progress-fill" class="h-full bg-gradient-to-r from-[#d98b96] to-[#d8b068] rounded-full transition-all duration-300" style="width: 10%;"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Photo Lightbox Modal (Polaroid Frame Preview) -->
+  <div id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Perbesar Foto">
+    <!-- Close Button -->
+    <button id="lightbox-close" type="button" aria-label="Tutup foto"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-10 h-10 rounded-full bg-[#f8f4ec]/15 hover:bg-[#f8f4ec]/28 border border-[#f8f4ec]/25 text-[#f8f4ec] flex items-center justify-center text-xl leading-none transition active:scale-90">
+      ×
+    </button>
+
+    <!-- Prev Photo Button -->
+    <button id="lightbox-prev" type="button" aria-label="Foto sebelumnya"
+      class="hidden absolute left-2.5 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#f8f4ec]/15 hover:bg-[#f8f4ec]/28 border border-[#f8f4ec]/25 text-[#f8f4ec] flex items-center justify-center transition active:scale-90">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+
+    <!-- Polaroid Photo Card -->
+    <div id="lightbox-card" class="lightbox-card">
+      <img id="lightbox-img" src="" alt="Preview Foto" />
+      <div class="w-full flex items-center justify-between gap-3 pt-2.5 px-1">
+        <p id="lightbox-caption" class="font-letter italic text-xs sm:text-sm text-[#58141c] truncate"></p>
+        <span id="lightbox-counter" class="text-[11px] font-editorial tracking-widest text-[#58141c]/65 shrink-0"></span>
+      </div>
+    </div>
+
+    <!-- Next Photo Button -->
+    <button id="lightbox-next" type="button" aria-label="Foto berikutnya"
+      class="hidden absolute right-2.5 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-[#f8f4ec]/15 hover:bg-[#f8f4ec]/28 border border-[#f8f4ec]/25 text-[#f8f4ec] flex items-center justify-center transition active:scale-90">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Non-blocking Toast Message -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-[#f8f4ec] text-[#4a1820] border border-[#58141c]/30 shadow-2xl text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px] text-center max-w-[90vw]"></div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+       ========================================================= -->
+  <script src="assets/photos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

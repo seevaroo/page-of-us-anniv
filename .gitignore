@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Abaikan foto & musik pribadi agar repo GitHub tetap berupa template kosong
+assets/images/**/*
+!assets/images/**/.gitkeep
+!assets/images/.gitkeep
+
+assets/slide20/*
+!assets/slide20/.gitkeep
+
+music/*
+!music/.gitkeep
