@@ -10,7 +10,7 @@ const CONFIG = {
 
   // Data Pasangan & Tanggal Spesial
   PARTNER_1: {
-    name: "your bf",
+    name: "your name",
     birthDate: "00-00-00",
     zodiac: "Cancer boy ♋",
     hobbies: "your hobby.",
@@ -18,7 +18,7 @@ const CONFIG = {
     quote: "Quiet at first, endlessly soft for her."
   },
   PARTNER_2: {
-    name: "your gf",
+    name: "your name",
     birthDate: "00-00-00",
     zodiac: "Leo girl ♌",
     hobbies: "your hobby.",
@@ -37,38 +37,37 @@ const CONFIG = {
     subtitle: "Here’s to our first year, and all the chapters still waiting for us."
   },
 
-  // Daftar 5 Lagu Favorit di Slide 17 (Vinyl Player)
-  // Isi properti `mp3` dengan path file MP3 kamu (contoh: "./music/lagu1.mp3")
-  // Jika `mp3` dikosongkan (""), otomatis memakai melodi kotak musik lembut.
+  // Daftar 5 Lagu di Slide 17 (Vinyl Player)
+  // Lagu menggunakan melodi default (kotak musik lembut) sampai file MP3 ditambahkan.
   SONGS: [
     {
-      title: "Firasat",
-      artist: "Marcell Siahaan",
-      mp3: "./music/firasat.mp3",
+      title: "Your Song 1",
+      artist: "Your Artist",
+      mp3: "",
       notes: [659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 493.88, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 493.88, 392.00]
     },
     {
-      title: "Aku Milikmu",
-      artist: "Dewa 19",
-      mp3: "./music/aku milikmu.mp3",
+      title: "Your Song 2",
+      artist: "Your Artist",
+      mp3: "",
       notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 523.25, 392.00]
     },
     {
-      title: "Kangen",
-      artist: "Dewa 19",
-      mp3: "./music/kangen.mp3",
+      title: "Your Song 3",
+      artist: "Your Artist",
+      mp3: "",
       notes: [440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00]
     },
     {
-      title: "Kamu",
-      artist: "CJR",
-      mp3: "./music/kamu.mp3",
+      title: "Your Song 4",
+      artist: "Your Artist",
+      mp3: "",
       notes: [587.33, 659.25, 783.99, 659.25, 587.33, 493.88, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 493.88, 440.00, 587.33]
     },
     {
-      title: "Pelangi",
-      artist: "HIVI!",
-      mp3: "./music/pelangi.mp3",
+      title: "Your Song 5",
+      artist: "Your Artist",
+      mp3: "",
       notes: [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 493.88, 440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 392.00, 523.25]
     }
   ],
@@ -2261,7 +2260,7 @@ function renderPageHTML(pageIdx, uidPrefix = "p") {
 
             <!-- 5 Numbered Favorite Songs -->
             <div class="flex-1 pl-4 relative z-20">
-              <h2 class="font-script text-3xl sm:text-4xl text-[#f8f4ec] mb-1">Your Music</h2>
+              <h2 class="font-script text-3xl sm:text-4xl text-[#f8f4ec] mb-1">Your Song</h2>
               <p id="vinyl-status" class="text-[9.5px] text-[#f8f4ec]/70 mb-3">
                 ${state.musicPlaying ? "Sedang diputar • Klik vinyl / jarum untuk matikan" : "Klik piringan / jarum untuk putar"}
               </p>
