@@ -2,6 +2,12 @@
 
 Buku kenangan (*scrapbook*) interaktif 20 halaman bertema romantis klasik (*maroon & cream*), lengkap dengan gembok sandi, efek membalik halaman 3D, pemutar musik vinyl, lightbox foto, serta fitur interaktif meniup lilin melalui mikrofon.
 
+## Tampilan Web
+
+<p align="center">
+  <img src="./assets/preview.png" alt="Tampilan halaman pembuka Pages of Us" width="800"/>
+</p>
+
 ---
 
 ## Struktur Proyek
