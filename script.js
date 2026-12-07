@@ -10,24 +10,24 @@ const CONFIG = {
 
   // Data Pasangan & Tanggal Spesial
   PARTNER_1: {
-    name: "Alvaro Raka Pratama",
-    birthDate: "18-07-08",
+    name: "your bf",
+    birthDate: "00-00-00",
     zodiac: "Cancer boy ♋",
-    hobbies: "Running, playing futsal, working out.",
-    favorites: "Katsu, sushi, ayam geprek, mango juice, matcha.",
+    hobbies: "your hobby.",
+    favorites: "your fav.",
     quote: "Quiet at first, endlessly soft for her."
   },
   PARTNER_2: {
-    name: "Sahira Kamila",
-    birthDate: "09-08-09",
+    name: "your gf",
+    birthDate: "00-00-00",
     zodiac: "Leo girl ♌",
-    hobbies: "Running, yoga, working out.",
-    favorites: "Matcha, Cimory Regal, sushi, katsu, ramen.",
+    hobbies: "your hobby.",
+    favorites: "your fav.",
     quote: "Warm sunshine wrapped in the sweetest smile."
   },
-  SPECIAL_DATE: "2/12/25",
-  CALENDAR_MONTH: "December",
-  CALENDAR_DAY: 2,
+  SPECIAL_DATE: "1/01/25",
+  CALENDAR_MONTH: "January",
+  CALENDAR_DAY: 1,
   CHAPTER_LABEL: "1st",
 
   // Teks Sampul Belakang saat Buku Ditutup (Bebas diganti)
@@ -2261,7 +2261,7 @@ function renderPageHTML(pageIdx, uidPrefix = "p") {
 
             <!-- 5 Numbered Favorite Songs -->
             <div class="flex-1 pl-4 relative z-20">
-              <h2 class="font-script text-3xl sm:text-4xl text-[#f8f4ec] mb-1">Our favorite songs</h2>
+              <h2 class="font-script text-3xl sm:text-4xl text-[#f8f4ec] mb-1">Your Music</h2>
               <p id="vinyl-status" class="text-[9.5px] text-[#f8f4ec]/70 mb-3">
                 ${state.musicPlaying ? "Sedang diputar • Klik vinyl / jarum untuk matikan" : "Klik piringan / jarum untuk putar"}
               </p>
