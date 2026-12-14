@@ -1,4 +1,5 @@
 # Pages of Us — Anniversary Scrapbook
+🌐 **Language:** [English](README.en.md)
 
 Buku kenangan (*scrapbook*) interaktif 20 halaman bertema romantis klasik (*maroon & cream*), lengkap dengan gembok sandi, efek membalik halaman 3D, pemutar musik vinyl, lightbox foto, serta fitur interaktif meniup lilin melalui mikrofon.
 
