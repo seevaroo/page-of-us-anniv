@@ -1,5 +1,6 @@
 # Pages of Us — Anniversary Scrapbook
 🌐 **Language:** [Indonesia](README.md)
+
 An interactive 20-page digital scrapbook with a classic romantic theme (*maroon & cream*), complete with a passcode lock, 3D page-turning effects, a vinyl music player, a photo lightbox, and an interactive candle-blowing feature via microphone.
 
 ## Web Preview
